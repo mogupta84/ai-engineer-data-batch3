@@ -24,6 +24,10 @@ over many runs, scoring search quality, running an API), the lab moves to a shor
 | 11 | 11 | Take personal data out before it is stored, give each team access to only its own documents, and keep an audit record of who saw what | [`lab11_governance`](lab11_governance), [Lab11_who_may_see_what.pdf](lab11_governance/Lab11_who_may_see_what.pdf) |
 | 12 | Capstone | Build and present an enterprise data agent on Foundry: ingestion, AI Search, RAG, tools, NL2SQL, monitoring, evaluation and access control. Your trainer gives you the capstone brief | |
 
+## Assignment
+
+**Assignment A1** is set on Day 7 and due at the start of Day 9: ten questions we wrote, asked of the agents you built in Days 1 to 6, and a note on what you saw. The brief is [assignment_a1/Assignment_A1_ten_questions.pdf](assignment_a1/Assignment_A1_ten_questions.pdf). Hand it in on the ITC portal.
+
 ## Before Day 1
 
 - **Your class account.** You sign in to ai.azure.com and portal.azure.com with the account your trainer gives you.
@@ -43,6 +47,7 @@ lab2_ingest_index/     Day 2: Document Intelligence, Foundry knowledge, your ind
 lab3_rag_rerank/       Day 3: hybrid search, reranker, filters, a RAG agent; nDCG@10 per stage, the RAG pipeline
 lab4_rag_api/          Day 4: Foundry evaluation of your agent; the RAG API and its scoring
 lab5_agent_tools/ to lab11_governance/   Days 5 to 11, each with its handbook
+assignment_a1/         assignment A1, set on Day 7
 presentations/         the slides as PDF: Days 1 and 2, Days 3 and 4, Days 5 and 6, Days 7 and 8
 azure_common.py        the settings, sign-in, model calls and scoring shared by the Day 1 to 4 code
 data/raw/              the 7 FreshCart documents
