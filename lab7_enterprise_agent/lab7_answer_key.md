@@ -63,7 +63,7 @@ Right answer (19 orders, from the database):
 
 Refunding 1850 in full, or every delivered order, takes the total over 12,000. The 48-hour rule (section 5) is for a customer's own claim; a recall is FreshCart's decision, so it does not apply.
 
-Lab files for the recall: `openapi_lab7_recall.json` (the tool file with the recall tools, for RecallAgent only; SupportAgent keeps `openapi_lab7.json`, which every case was measured with), `lab7_instructions_6_recall_tools.txt` (two lines pasted just above `Rules:`, in Parts B and C) and `lab7_instructions_7_plan_first.txt` (one line at the very end, Part C). The actions are practice tools in the class app: they return a receipt; nothing is paid, saved or sent.
+Lab files for the recall: `openapi_lab7_recall.json` (the tool file with the recall tools, for RecallAgent only; SupportAgent keeps `openapi_lab7.json`, which every case was measured with), `lab7_instructions_6_recall_tools.txt` (two lines pasted at the end of the Tools list, after get_official_number, in Parts B and C) and `lab7_instructions_7_plan_first.txt` (one line at the very end, Part C). The actions are practice tools in the class app: they return a receipt; nothing is paid, saved or sent.
 
 ## Part C: the planner (lab7_instructions_4_planner.txt)
 
