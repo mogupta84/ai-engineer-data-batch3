@@ -26,12 +26,17 @@ from lab8_common import make_client, tool_calls, options, run_agent, TIME_LIMIT
 SKILLS = pathlib.Path(__file__).parent / "skills"
 
 
+# KEY PART 1. The message that travels from triage to a desk: the route triage chose and the request itself.
+# A dataclass is a small class that only holds data.
 @dataclass
 class Routed:
     route: str           # REFUND, NUMBER or PERSON
     request: str         # the request, unchanged
 
 
+# KEY PART 2. Triage, the first step. The model labels the request with one word; the code then checks that word.
+# If the first word of the answer is not REFUND, NUMBER or PERSON, or there is no answer in time, the request goes
+# to a person. The model suggests the route; the code decides it.
 class Triage(Executor):
     """Step 1: an agent with no tools decides the route. The workflow, not the agent, then decides what runs."""
     def __init__(self, agent):
@@ -49,6 +54,9 @@ class Triage(Executor):
         await ctx.send_message(Routed(route, request))
 
 
+# KEY PART 3. One Desk class, used three times. A desk with an agent answers the request; a desk with no agent
+# (person_desk) hands it to a support person and runs no model at all. needs_date switches on fix 4, the date
+# check in code, which runs before the refund desk's model is called.
 class Desk(Executor):
     """Step 2: one branch. With an agent it answers; without one it hands the request to a person."""
     def __init__(self, id, agent=None, needs_date=False):
@@ -72,8 +80,9 @@ class Desk(Executor):
         await ctx.yield_output({"route": item.route, "answer": response.text, "tools": tool_calls(response)})
 
 
-# The four fixes. Step 7 asks you to find the problems first, then switch these on with --fixed. Three are one
-# sentence in an agent's instructions; the date fix is a check in code, because a sentence did not hold (see below).
+# KEY PART 4. The four fixes. Step 7 asks you to find the problems first, then switch these on with --fixed.
+# Three are one sentence in an agent's instructions; the date fix is a check in code, because a sentence did
+# not hold (see below).
 FIX_TRIAGE = (" A request about a delivery that went wrong (missing, spilled, damaged, late or wrong items) is REFUND "
               "even if it does not say the word refund.")
 FIX_EMAIL = (" Load the refund-decision skill first, for every request, and follow it. Call write_customer_email "
@@ -88,8 +97,10 @@ DATE = re.compile(rf"\b\d{{1,2}}(st|nd|rd|th)? {MONTH},? 20\d\d\b|\b{MONTH} \d{{
 ASK_DATE = "This request gives no date. Please tell me the day the customer is asking, so I can check their claims."
 
 
+# KEY PART 5. Build the agents and wire the router.
 def build_flow(fixed=False):
     client = make_client()
+    # The triage agent has no tools: it only reads the request and answers with one word.
     triage = Agent(client, "Read the request and answer with ONE word only. REFUND: a customer's refund request or a "
                            "question about a refund. NUMBER: a question about a FreshCart business number such as "
                            "revenue, orders or refund rate. PERSON: anything else, including changing an address, "
@@ -101,6 +112,9 @@ def build_flow(fixed=False):
                                 "already been done.", name="Replywriter")
     skills = SkillsProvider(FileSkillsSource(SKILLS, script_extensions=()), disable_load_skill_approval=True,
                             disable_read_skill_resource_approval=True, disable_run_skill_script_approval=True)
+    # The refund desk: built like the step 5 skill agent, with two tools and Replywriter. replywriter.as_tool turns the
+    # second agent into a tool the refund desk can call, Day 7's "agent as a tool" pattern: the refund desk stays
+    # in charge, is told to call Replywriter only when an email is asked for, and gets the email back as text.
     refund_desk = Agent(client, "You are FreshCart's refund desk. Use your skills and tools to decide the request. "
                                 "If the request asks for an email to the customer, call write_customer_email with your "
                                 "decision and show the email after the DECISION line." + (FIX_EMAIL if fixed else ""),
@@ -110,12 +124,16 @@ def build_flow(fixed=False):
                                                    description="Ask Replywriter, another agent, to turn a decision into a customer email",
                                                    arg_name="decision")],
                         context_providers=[skills])
+    # The numbers desk has one tool only, get_official_number, so it cannot see any customer's data.
     numbers_desk = Agent(client, "You give FreshCart's official business numbers with get_official_number. Give the "
                                  "number, its month and that test accounts are excluded." + (FIX_NUMBERS if fixed else ""),
                          name="NumbersDesk",
                          tools=[get_official_number])
     t = Triage(triage)
     r, n, p = Desk("refund_desk", refund_desk, needs_date=fixed), Desk("numbers_desk", numbers_desk), Desk("person_desk")
+    # The router. After triage, each Case tests the Routed message, in order, and the first true condition picks
+    # the desk. Default catches everything else, so no request is ever dropped. Compare step 6's add_edge, which
+    # had no condition: there every request went down every step; here each request goes down exactly one branch.
     return (WorkflowBuilder(start_executor=t)
             .add_switch_case_edge_group(t, [Case(condition=lambda m: m.route == "REFUND", target=r),
                                             Case(condition=lambda m: m.route == "NUMBER", target=n),
@@ -123,6 +141,8 @@ def build_flow(fixed=False):
             .build())
 
 
+# Plumbing below: three extra requests, the expected route for each case, and the loop that runs and scores
+# them and saves every answer. No need to read it in class.
 EXTRA = [   # three more requests for the pipeline: an email, a request no tool can do, and a second number
     ("11", "Customer 30 asks on 2 March 2024 about order 1874: two items were missing. Decide, and write the email to the customer.", "REFUND"),
     ("12", "Customer 81 wants us to change the delivery address on their account.", "PERSON"),
