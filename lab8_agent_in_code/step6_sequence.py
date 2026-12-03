@@ -2,7 +2,7 @@
 turns the decision into an email to the customer. Day 7's sequence pattern: every request runs every step,
 in the same order. Agent Framework calls a pipeline a workflow, and each step in it an executor.
 
-    python step6_sequence.py --case 1,9,10   three cases through the sequence; read every email
+    python step6_sequence.py --case 9,1      two cases through the sequence; read both emails
     python step6_sequence.py --ask "..."     your own request
 """
 import asyncio
