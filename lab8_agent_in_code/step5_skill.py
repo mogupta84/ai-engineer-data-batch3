@@ -21,14 +21,18 @@ from agent_framework.foundry import FoundryMemoryProvider    # long-term memory,
 from freshcart_tools import TOOLS, get_official_number
 from lab8_common import make_client, ask, run_cases, options, who_am_i, async_sign_in, TIME_LIMIT
 
+# KEY PART 1. Short instructions.
 # New in step 5: short instructions. The refund procedure is in the skill now, not here. The compare_months line
 # from step 4 stays; the eight refund rules went into the skill.
 INSTRUCTIONS = """You are FreshCart's support agent. You help support staff with refund requests and business numbers.
 Use your skills and tools. Use get_official_number for business numbers.
 Use compare_months to compare a business number between two months; never work out a change yourself."""
 SKILLS = pathlib.Path(__file__).parent / "skills"   # each skill is one folder with a SKILL.md
+# Open skills/refund-decision/SKILL.md: a name and a description at the top, then the steps. The description is
+# what the model reads to decide whether a request needs this skill.
 
 
+# From step 4, unchanged.
 # New in step 4: your own tool. An ordinary function; its name, docstring and parameter notes are all the model sees.
 def compare_months(
         metric: Annotated[str, "revenue, order_count or refund_rate"],
@@ -46,6 +50,7 @@ def compare_months(
             "change": round(change, 4), "change_percent": percent}
 
 
+# From step 2, unchanged: the trace middleware. No need to explain it again.
 @function_middleware
 async def trace_tool(context, call_next):
     """New in step 2: runs around every tool call the agent makes. Prints what it asked for and what came back."""
@@ -58,6 +63,7 @@ async def trace_tool(context, call_next):
     print(f"    tool {context.function.name}, answered in {time.time() - start:.1f}s: {text[:150]}")
 
 
+# From step 3, unchanged: the memory store's name and the chat loop. No need to explain them again.
 MEMORY_STORE = "lab8-memory"                     # the class memory store, made once by the trainer
 
 
@@ -87,14 +93,22 @@ async def chat(agent, you):
 async def main():
     runs, only, question = options()
     client = make_client()
+    # From step 2, unchanged.
     # New in step 2: one line sends traces to the Application Insights linked to the Foundry project.
     # enable_sensitive_data=True also records the prompts and answers; fine for a class, not for real customers.
     await client.configure_azure_monitor(enable_sensitive_data=True)
+    # KEY PART 2. The skills. FileSkillsSource reads every folder in skills/ that has a SKILL.md. SkillsProvider
+    # shows the model only each skill's name and description before every answer; the model loads a skill's full
+    # steps, and reads its reference file, only when a request needs them. script_extensions=() means no file in
+    # the skill folder counts as a script, so there is nothing to run. All three approvals are turned off
+    # (disable_..._approval=True). Left on, the agent stops and waits for a person to approve every skill step
+    # (load the skill, read a file, run a script), and the answer comes back empty: six did in our first run.
     # New in step 5: the skills, from the skills folder. No approvals: this skill has steps and a reference file,
     # and no scripts to run.
     skills = SkillsProvider(FileSkillsSource(SKILLS, script_extensions=()), disable_load_skill_approval=True,
                             disable_read_skill_resource_approval=True, disable_run_skill_script_approval=True)
     if "--chat" in sys.argv:
+        # From step 3, unchanged: connect long-term memory (see step3_memory.py for the explanation).
         # New in step 3: long-term memory. It reads what it knows about you before each answer, and saves what it
         # learnt after it (update_delay=0: at once, not after 5 minutes of quiet).
         you = who_am_i()                         # your class account, so your memories stay yours
@@ -111,8 +125,11 @@ async def main():
                           context_providers=[skills, memory])
             await chat(agent, you)
         return
+    # KEY PART 3. context_providers=[skills] gives the agent the skill list before every answer ([skills, memory]
+    # in the chat above).
     agent = Agent(client, INSTRUCTIONS, name="SupportAgent", tools=TOOLS + [compare_months], middleware=[trace_tool],
                   context_providers=[skills])                                                 # no memory
+    # Plumbing: ask one question, or ask and score the 9 cases (both in lab8_common.py). No need to read it in class.
     if question:
         answer, calls, seconds = await ask(agent, question)
         print(answer, f"\n\ntools called: {calls}, {seconds}s")

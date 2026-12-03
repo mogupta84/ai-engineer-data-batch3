@@ -18,7 +18,7 @@ from agent_framework.foundry import FoundryMemoryProvider    # long-term memory,
 from freshcart_tools import TOOLS
 from lab8_common import make_client, ask, run_cases, options, who_am_i, async_sign_in, TIME_LIMIT
 
-# The agent's instructions: Lab 7's rules, word for word.
+# The agent's instructions: Lab 7's rules, word for word. Unchanged from step 1.
 INSTRUCTIONS = """You are FreshCart's support agent. You help support staff decide refund requests.
 Use read_refund_policy for every rule and quote its section number. Use get_customer_claims for every fact about a
 customer or an order, on the day in the request; if there is no date, ask for it and decide nothing. Trust its numbers,
@@ -29,6 +29,7 @@ End every decision with one line: DECISION: eligible, not eligible, or escalate 
 For more than one order, one DECISION line per order."""
 
 
+# From step 2, unchanged: the trace middleware. No need to explain it again.
 @function_middleware
 async def trace_tool(context, call_next):
     """New in step 2: runs around every tool call the agent makes. Prints what it asked for and what came back."""
@@ -44,6 +45,9 @@ async def trace_tool(context, call_next):
 MEMORY_STORE = "lab8-memory"                     # the class memory store, made once by the trainer
 
 
+# KEY PART 1. Short-term memory: a session. agent.create_session() starts an empty conversation. Passing
+# session=session to agent.run keeps every turn in it, so a follow-up can say "that customer". Typing new throws
+# the session away; the long-term memory store (KEY PART 2) keeps what it learnt.
 async def chat(agent, you):
     """New in step 3: a conversation. One session per chat; the memory store outlives every chat."""
     session = agent.create_session()             # short-term memory: everything said in this chat
@@ -70,10 +74,14 @@ async def chat(agent, you):
 async def main():
     runs, only, question = options()
     client = make_client()
+    # From step 2, unchanged.
     # New in step 2: one line sends traces to the Application Insights linked to the Foundry project.
     # enable_sensitive_data=True also records the prompts and answers; fine for a class, not for real customers.
     await client.configure_azure_monitor(enable_sensitive_data=True)
     if "--chat" in sys.argv:
+        # KEY PART 2. Long-term memory. FoundryMemoryProvider connects the agent to the Foundry memory store
+        # lab8-memory. scope is your class account, cleaned to letters, digits, - and _, so each person's memories
+        # stay apart. The check below matters: a store that cannot be opened otherwise fails with only a warning.
         # New in step 3: long-term memory. It reads what it knows about you before each answer, and saves what it
         # learnt after it (update_delay=0: at once, not after 5 minutes of quiet).
         you = who_am_i()                         # your class account, so your memories stay yours
@@ -86,11 +94,15 @@ async def main():
                 await memory.project_client.beta.memory_stores.get(MEMORY_STORE)
             except Exception as error:
                 raise SystemExit(f"Cannot open the memory store {MEMORY_STORE}; tell your trainer. ({error})")
+            # KEY PART 3. context_providers=[memory]: a context provider adds to what the model reads before each
+            # answer. Here it adds what the store remembers about you, and saves what the agent learnt afterwards.
             agent = Agent(client, INSTRUCTIONS, name="SupportAgent", tools=TOOLS, middleware=[trace_tool],
                           context_providers=[memory])
             await chat(agent, you)
         return
+    # Without --chat there is no memory on purpose: in the scored runs, one case must not leak into the next.
     agent = Agent(client, INSTRUCTIONS, name="SupportAgent", tools=TOOLS, middleware=[trace_tool])   # no memory
+    # Plumbing: ask one question, or ask and score the 9 cases (both in lab8_common.py). No need to read it in class.
     if question:
         answer, calls, seconds = await ask(agent, question)
         print(answer, f"\n\ntools called: {calls}, {seconds}s")

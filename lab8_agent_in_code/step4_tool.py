@@ -19,7 +19,8 @@ from agent_framework.foundry import FoundryMemoryProvider    # long-term memory,
 from freshcart_tools import TOOLS, get_official_number
 from lab8_common import make_client, ask, run_cases, options, who_am_i, async_sign_in, TIME_LIMIT
 
-# The agent's instructions: Lab 7's rules, plus one line for the new tool (the last one).
+# KEY PART 1. The instructions: Lab 7's rules, plus one line for the new tool (the last one). That line tells the
+# model when to use compare_months; without it, the model may still do the sum itself.
 INSTRUCTIONS = """You are FreshCart's support agent. You help support staff decide refund requests.
 Use read_refund_policy for every rule and quote its section number. Use get_customer_claims for every fact about a
 customer or an order, on the day in the request; if there is no date, ask for it and decide nothing. Trust its numbers,
@@ -32,6 +33,9 @@ Use compare_months to compare a business number between two months; never work o
 # New in step 4: the last line above.
 
 
+# KEY PART 2. Your own tool. Annotated[str, "..."] gives each parameter a note the model reads, and the docstring
+# says what the tool does. The function asks get_official_number for both months and does the sum in code, so the
+# answer is the same every time and the model never does arithmetic itself.
 # New in step 4: your own tool. An ordinary function; its name, docstring and parameter notes are all the model sees.
 def compare_months(
         metric: Annotated[str, "revenue, order_count or refund_rate"],
@@ -49,6 +53,7 @@ def compare_months(
             "change": round(change, 4), "change_percent": percent}
 
 
+# From step 2, unchanged: the trace middleware. No need to explain it again.
 @function_middleware
 async def trace_tool(context, call_next):
     """New in step 2: runs around every tool call the agent makes. Prints what it asked for and what came back."""
@@ -61,6 +66,7 @@ async def trace_tool(context, call_next):
     print(f"    tool {context.function.name}, answered in {time.time() - start:.1f}s: {text[:150]}")
 
 
+# From step 3, unchanged: the memory store's name and the chat loop. No need to explain them again.
 MEMORY_STORE = "lab8-memory"                     # the class memory store, made once by the trainer
 
 
@@ -90,10 +96,12 @@ async def chat(agent, you):
 async def main():
     runs, only, question = options()
     client = make_client()
+    # From step 2, unchanged.
     # New in step 2: one line sends traces to the Application Insights linked to the Foundry project.
     # enable_sensitive_data=True also records the prompts and answers; fine for a class, not for real customers.
     await client.configure_azure_monitor(enable_sensitive_data=True)
     if "--chat" in sys.argv:
+        # From step 3, unchanged: connect long-term memory (see step3_memory.py for the explanation).
         # New in step 3: long-term memory. It reads what it knows about you before each answer, and saves what it
         # learnt after it (update_delay=0: at once, not after 5 minutes of quiet).
         you = who_am_i()                         # your class account, so your memories stay yours
@@ -110,8 +118,10 @@ async def main():
                           context_providers=[memory])
             await chat(agent, you)
         return
+    # KEY PART 3. Give the agent the new tool.
     # New in step 4: tools=TOOLS + [compare_months], here and in the chat above.
     agent = Agent(client, INSTRUCTIONS, name="SupportAgent", tools=TOOLS + [compare_months], middleware=[trace_tool])   # no memory
+    # Plumbing: ask one question, or ask and score the 9 cases (both in lab8_common.py). No need to read it in class.
     if question:
         answer, calls, seconds = await ask(agent, question)
         print(answer, f"\n\ntools called: {calls}, {seconds}s")
