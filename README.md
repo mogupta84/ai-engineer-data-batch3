@@ -7,6 +7,8 @@ pipelines. Each day has a folder and a handbook (PDF) with every step and the nu
 Every lab starts in the browser, in the Azure and Foundry portals. Where the portal cannot do the job (counting results
 over many runs, scoring search quality, running an API), the lab moves to a short code part in VS Code.
 
+The course syllabus, 48 hours over 6 weeks, is [syllabus/AI_Engineer_Data_syllabus_48_hours_6_weeks.pdf](syllabus/AI_Engineer_Data_syllabus_48_hours_6_weeks.pdf).
+
 ## Day by day
 
 | Day | Lab | What you do | Folder and handbook |
@@ -48,6 +50,7 @@ lab3_rag_rerank/       Day 3: hybrid search, reranker, filters, a RAG agent; nDC
 lab4_rag_api/          Day 4: Foundry evaluation of your agent; the RAG API and its scoring
 lab5_agent_tools/ to lab11_governance/   Days 5 to 11, each with its handbook
 assignment_a1/         assignment A1, set on Day 7
+syllabus/              the course syllabus: 48 hours over 6 weeks, topics day by day
 presentations/         the slides as PDF: Days 1 and 2, Days 3 and 4, Days 5 and 6, Days 7 and 8
 azure_common.py        the settings, sign-in, model calls and scoring shared by the Day 1 to 4 code
 data/raw/              the 7 FreshCart documents
