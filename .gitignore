@@ -10,3 +10,4 @@ lab.env
 .env
 .DS_Store
 answers_*.json
+audit_log.jsonl

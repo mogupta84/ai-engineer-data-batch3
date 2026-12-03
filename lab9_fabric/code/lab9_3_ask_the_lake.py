@@ -1,6 +1,7 @@
 """Lab 9, Part E: an agent that answers questions about the tickets by reading the lakehouse you built.
 
-It runs in your Lab 8 folder, with Lab 8's environment and sign-in. Put LAKE_SQL_ENDPOINT in your .env file. The tool below lets the model run only a single SELECT on six tables; your account
+It runs in this folder, lab9_fabric/code, with its own environment and the same sign-in as Lab 8. Put FOUNDRY_PROJECT_ENDPOINT
+and LAKE_SQL_ENDPOINT in a .env file here. The tool below lets the model run only a single SELECT on six tables; your account
 could do more, so the check in query_lake is what keeps the agent read-only.
 
     python lab9_3_ask_the_lake.py                 ask the 5 test questions, 3 times each, and score them
@@ -12,8 +13,8 @@ import asyncio, json, os, re, sys, time
 import mssql_python                                        # Microsoft's SQL Server driver for Python
 from agent_framework import Agent
 
-from lab8_common import make_client                        # Lab 8's model client, signed in as you; reads .env
-from freshcart_tools import DB_SIGN_IN                     # Lab 8's database sign-in, the token kept between calls
+from lab8_common import make_client                        # a copy of Lab 8's model client, signed in as you; reads .env
+from freshcart_tools import DB_SIGN_IN                     # a copy of Lab 8's database sign-in, the token kept between calls
 
 ENDPOINT = os.environ.get("LAKE_SQL_ENDPOINT", "")         # your lakehouse's SQL analytics endpoint address
 LAKE = f"Server=tcp:{ENDPOINT},1433;Database=freshcart_lake;Encrypt=yes"   # no password: DB_SIGN_IN hands the token
