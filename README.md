@@ -51,7 +51,7 @@ lab4_rag_api/          Day 4: Foundry evaluation of your agent; the RAG API and 
 lab5_agent_tools/ to lab11_governance/   Days 5 to 11, each with its handbook
 assignment_a1/         assignment A1, set on Day 7
 syllabus/              the course syllabus: 48 hours over 6 weeks, topics day by day
-presentations/         the slides as PDF: Days 1 and 2, Days 3 and 4, Days 5 and 6, Days 7 and 8
+presentations/         the slides as PDF: Days 1 and 2, Days 3 and 4, Days 5 and 6, Days 7 and 8, Days 9 and 10
 azure_common.py        the settings, sign-in, model calls and scoring shared by the Day 1 to 4 code
 data/raw/              the 7 FreshCart documents
 data/golden/           the judged questions for Days 2 to 4
