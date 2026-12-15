@@ -15,10 +15,12 @@ To run the optional code, open the code folder in VS Code and set it up once:
 1. Make its Python environment as in Lab 8 step 0: Python: Create Environment, Venv, tick requirements.txt.
    Then open a New Terminal, so it uses this folder's .venv.
 2. Make a new file named .env in the code folder with four lines, each NAME=value: FOUNDRY_PROJECT_ENDPOINT (copy it from Lab 8's .env),
-   SEARCH_ENDPOINT and SEARCH_QUERY_KEY (the same as in the Day 2 to 4 code parts), and LANGUAGE_ENDPOINT
-   (the same address as DOCINTEL_ENDPOINT in the .env you made for Days 2 to 4).
+   SEARCH_ENDPOINT=https://freshcart-search-b3b.search.windows.net (the service that holds the Lab 11 index, for every
+   account), SEARCH_QUERY_KEY (a query key of freshcart-search-b3b, from your trainer), and
+   LANGUAGE_ENDPOINT (the class AI resource address, the same as FOUNDRY in Lab 10's notebooks; your
+   trainer gives it to you).
 3. Sign in as in Lab 8: VS Code's Sign in to Azure, or az login.
 
 lab8_common.py and cases.py are copies of Lab 8's files. The trainer's index script, code/lab11_0_build_index.py,
-also needs SEARCH_ADMIN_KEY in that .env, and the out/read folder that lab2_ingest_index/trainer_build_shared_index.py
+also needs SEARCH_ADMIN_KEY of freshcart-search-b3b in that .env, and the out/read folder that lab2_ingest_index/trainer_build_shared_index.py
 writes on Day 2.

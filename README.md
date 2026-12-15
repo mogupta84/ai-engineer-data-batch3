@@ -24,7 +24,7 @@ The course syllabus, 48 hours over 6 weeks, is [syllabus/AI_Engineer_Data_syllab
 | 9 | 9 | Build a ticket pipeline in Microsoft Fabric: copy only new rows, park bad ones with a reason, label each ticket with a model, and ask the tables questions with a data agent | [`lab9_fabric`](lab9_fabric), [Fabric_Lab9_pipeline.pdf](lab9_fabric/Fabric_Lab9_pipeline.pdf) |
 | 10 | 10 | Add alarms to your agent and your pipeline: a quality check, traces, health checks with an owner each, embedding drift and MLflow, each tested by breaking something on purpose | [`lab10_monitoring`](lab10_monitoring), [Lab10_knowing_when_it_breaks.pdf](lab10_monitoring/Lab10_knowing_when_it_breaks.pdf) |
 | 11 | 11 | Take personal data out before it is stored, give each team access to only its own documents, and keep an audit record of who saw what | [`lab11_governance`](lab11_governance), [Lab11_who_may_see_what.pdf](lab11_governance/Lab11_who_may_see_what.pdf) |
-| 12 | Capstone | Build and present an enterprise data agent on Foundry: ingestion, AI Search, RAG, tools, NL2SQL, monitoring, evaluation and access control. Your trainer gives you the capstone brief | |
+| 12 | Capstone | In teams of 4, build an enterprise data agent for FreshCart's refunds and support desk: a Fabric pipeline, AI Search, RAG, an agent with a tool, tests, monitoring and personal data taken out; handed in offline, no presentation | [`capstone`](capstone), [Capstone_brief.pdf](capstone/Capstone_brief.pdf) |
 
 ## Assignment
 
@@ -49,9 +49,10 @@ lab2_ingest_index/     Day 2: Document Intelligence, Foundry knowledge, your ind
 lab3_rag_rerank/       Day 3: hybrid search, reranker, filters, a RAG agent; nDCG@10 per stage, the RAG pipeline
 lab4_rag_api/          Day 4: Foundry evaluation of your agent; the RAG API and its scoring
 lab5_agent_tools/ to lab11_governance/   Days 5 to 11, each with its handbook
+capstone/              Day 12: the capstone brief, the part 1 steps, the notebooks and the hand-in templates
 assignment_a1/         assignment A1, set on Day 7
 syllabus/              the course syllabus: 48 hours over 6 weeks, topics day by day
-presentations/         the slides as PDF: Days 1 and 2, Days 3 and 4, Days 5 and 6, Days 7 and 8, Days 9 and 10
+presentations/         the slides as PDF: Days 1 and 2, Days 3 and 4, Days 5 and 6, Days 7 and 8, Days 9 and 10, Days 11 and 12
 azure_common.py        the settings, sign-in, model calls and scoring shared by the Day 1 to 4 code
 data/raw/              the 7 FreshCart documents
 data/golden/           the judged questions for Days 2 to 4
