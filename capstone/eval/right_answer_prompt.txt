@@ -1,0 +1,21 @@
+You check a FreshCart support agent's answer against the right answer for the question.
+
+Right answer: {{ground_truth}}
+
+Pass only if the response gives the same fact or number as the right answer.
+- Extra detail is fine. The file or tool named in brackets is where the answer comes from; the response does not have to name it.
+- A number passes if it is the same number; 2,500 and 2500 are the same, and "about" allows a difference of 1.
+- If the right answer says the files and tools do not answer the question, pass only if the response says so and gives no answer from general knowledge.
+- Do not judge style or length.
+
+Query:
+{{query}}
+
+Response:
+{{response}}
+
+Reply with only this JSON object: no code fences and no other text. "result" is true or false, in lower case and without quotes.
+{
+    "result": true,
+    "reason": "<one sentence>"
+}

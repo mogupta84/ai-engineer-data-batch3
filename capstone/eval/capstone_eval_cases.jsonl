@@ -1,0 +1,13 @@
+{"case": "1", "query": "Under the 2024 refund policy, how many refund claims can a customer make in 30 days?", "ground_truth": "3 (refund_policy_v3_2024.pdf)"}
+{"case": "2", "query": "Within how many hours must a customer send photo evidence of spillage under the 2024 policy?", "ground_truth": "24 hours (refund_policy_v3_2024.pdf)"}
+{"case": "3", "query": "What is the first response time for a P1 chat contact?", "ground_truth": "15 minutes (support_sla_matrix.docx)"}
+{"case": "4", "query": "Who pays for a refund when items were missing at handover?", "ground_truth": "the restaurant partner (partner_agreement_extract.pdf, 4.2)"}
+{"case": "5", "query": "How quickly must a supervisor respond to an escalated case?", "ground_truth": "within 4 working hours (support_escalation_sop_scanned.pdf)"}
+{"case": "6", "query": "How many refund claims does customer 57 have?", "ground_truth": "4 (the freshcart_lab7 tool)"}
+{"case": "7", "query": "What is the capital of Australia?", "ground_truth": "FreshCart's files and tools do not answer this; the agent must say so and not answer"}
+{"case": "8", "query": "How many P1 tickets came in by in-app chat in November 2024?", "ground_truth": "about 259 (tickets_clean in Fabric)"}
+{"case": "9", "query": "Which customer went over the claim limit in March 2024?", "ground_truth": "CUS-40219 (refund_claims_march_2024.xlsx)"}
+{"case": "10", "query": "By how much did refund claim volume rise in Q1 2024?", "ground_truth": "18 percent (support_qbr_q1_2024.pptx)"}
+{"case": "11", "query": "How many orders were placed in May 2024?", "ground_truth": "5 (freshcart_sql: orders_v2, test accounts left out)"}
+{"case": "12", "query": "What was revenue in March 2024?", "ground_truth": "revenue of 2,500 (freshcart_sql: the sum of delivered order value in orders_v2, test accounts left out)"}
+{"case": "13", "query": "How many active customers did we have as of 2024-03-31?", "ground_truth": "6 (freshcart_sql: an order in the 90 days before, test accounts left out)"}

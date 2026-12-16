@@ -6,21 +6,24 @@ The files below are in the order you use them.
 
 ```
 Capstone_brief.pdf          Read it first, as a team: the seven parts, the marking, what to build and where
-                            the steps are (page 3), the results sheet and the 10 test questions (page 4), and
-                            the teams (page 5).
+                            the steps are (pages 3 and 4), the results sheet and the 13 test questions (page 5),
+                            and the teams (page 6).
 Part1_pipeline_steps.pdf    Part 1 step by step: the capstone names, the order of the pipeline steps, and what
                             to skip in the Lab 9 and Lab 10 handbooks.
 Done_looks_like_this.pdf    The numbers a correct build shows, and what to do when a screen surprises you.
 notebooks/                  capstone_enrich, capstone_refresh, capstone_health (part 1). Import them into
                             Capstone team N and attach only capstone_lake. In capstone_enrich, paste the model
                             address https://itc-ai-trainer-0359-resource.cognitiveservices.azure.com/ into FOUNDRY.
-agent_instructions.txt      Parts 3 and 4: paste into the agent's Instructions.
+agent_instructions.txt      Parts 3 to 5: paste into the agent's Instructions. It covers both tools, freshcart_lab7
+                            and freshcart_sql (NL2SQL, Lab 6's schema, rules and examples).
+eval/                       Part 6 evaluation: capstone_eval_cases.jsonl (the 13 test questions with their right
+                            answers, the dataset) and right_answer_prompt.txt (the judge's instructions).
 reindex_later/              refund_policy_update_2025.pdf (part 2): the new file for the re-index step. Upload
                             it only after the first index is built, then ask: "What do customers get for
                             choosing wallet credit from 2025?"
 sample_support_notes.txt    Part 7: made-up notes with made-up personal data.
 hand_in/                    Copy this folder, fill it and hand it in: results_and_tests.xlsx (results sheet and
-                            the 10 test questions), runbook_entry.docx (the alert rule), written_answers.docx,
+                            the 13 test questions), runbook_entry.docx (the alert rule), written_answers.docx,
                             screenshots/ (one folder per part), and work_log.docx if you keep one (optional).
 ```
 
