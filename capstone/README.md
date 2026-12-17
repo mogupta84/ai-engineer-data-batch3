@@ -2,7 +2,7 @@
 
 Teams of 4, set by the trainer, all on the same problem: a refunds and support desk assistant for FreshCart.
 Discussed in class, then built and handed in offline. At the end of Day 12 each team shows its work so far in a live demo: 10 minutes plus 5 of questions, no slides, no marks. N is your team number.
-The files below are in the order you use them.
+The files below are in the order you use them. Capstone_README.pdf is this page as a PDF.
 
 ```
 Capstone_brief.pdf          Read it first, as a team: the seven parts, the marking, what to build and where
@@ -38,7 +38,7 @@ Also in this repository, not copied here:
   [`../lab9_fabric`](../lab9_fabric), Lab 10 in [`../lab10_monitoring`](../lab10_monitoring) and Lab 11 in
   [`../lab11_governance`](../lab11_governance). Import the notebooks in `notebooks/` here, not the lab ones: these
   are already named for the capstone. In Lab 9, skip Part E (data agents): the capstone has no data agent. In Lab 11,
-  only G1 (personal data) is needed.
+  G1 (personal data) and G2 (who sees which documents) are needed; skip G3.
 
 The two addresses, also on page 2 of the brief: the model address
 https://itc-ai-trainer-0359-resource.cognitiveservices.azure.com/ for capstone_enrich, and the claims tool address
