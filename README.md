@@ -24,7 +24,7 @@ The course syllabus, 48 hours over 6 weeks, is [syllabus/AI_Engineer_Data_syllab
 | 9 | 9 | Build a ticket pipeline in Microsoft Fabric: copy only new rows, park bad ones with a reason, label each ticket with a model, and ask the tables questions with a data agent | [`lab9_fabric`](lab9_fabric), [Fabric_Lab9_pipeline.pdf](lab9_fabric/Fabric_Lab9_pipeline.pdf) |
 | 10 | 10 | Add alarms to your agent and your pipeline: a quality check, traces, health checks with an owner each, embedding drift and MLflow, each tested by breaking something on purpose | [`lab10_monitoring`](lab10_monitoring), [Lab10_knowing_when_it_breaks.pdf](lab10_monitoring/Lab10_knowing_when_it_breaks.pdf) |
 | 11 | 11 | Take personal data out before it is stored, give each team access to only its own documents, and keep an audit record of who saw what | [`lab11_governance`](lab11_governance), [Lab11_who_may_see_what.pdf](lab11_governance/Lab11_who_may_see_what.pdf) |
-| 12 | Capstone | In teams of 4, build an enterprise data agent for FreshCart's refunds and support desk: a Fabric pipeline, AI Search, RAG, an agent with a tool, tests, monitoring and personal data taken out; handed in offline, no presentation | [`capstone`](capstone), [Capstone_brief.pdf](capstone/Capstone_brief.pdf) |
+| 12 | Capstone | In teams of 4, build an enterprise data agent for FreshCart's refunds and support desk: a Fabric pipeline, AI Search, RAG, an agent with a tool, tests, monitoring and personal data taken out; a live demo of the work so far at the end of Day 12 (no slides), then handed in offline | [`capstone`](capstone), [Capstone_brief.pdf](capstone/Capstone_brief.pdf) |
 
 ## Assignment
 

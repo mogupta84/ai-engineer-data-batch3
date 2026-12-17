@@ -1,7 +1,7 @@
 # Capstone: an Enterprise Data Agent you can prove works (Day 12)
 
 Teams of 4, set by the trainer, all on the same problem: a refunds and support desk assistant for FreshCart.
-Discussed in class, then built and handed in offline; there is no presentation. N is your team number.
+Discussed in class, then built and handed in offline. At the end of Day 12 each team shows its work so far in a live demo: 10 minutes plus 5 of questions, no slides, no marks. N is your team number.
 The files below are in the order you use them.
 
 ```
